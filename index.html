@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="小雨机">
+<meta name="theme-color" content="#efefef">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/rl-180.png"><link rel="icon" href="./icons/rl-192.png">
+<title>小雨机</title><style>html:not(.rl-ready) #phone{visibility:hidden}#phone{transition:none}html.rl-ready #phone{animation:rlIn .18s ease-out}@keyframes rlIn{from{opacity:0}to{opacity:1}}html.rl-macsw #phone{animation:none}html.rl-macsw #mkaBootOv{visibility:visible}</style>
+<script>(function(){var h=document.documentElement;try{var b=localStorage.getItem('rl_bootbg');if(b){h.style.background=b;}else if(localStorage.getItem('rl_bootdark'))h.style.background='#111';}catch(e){}
+/* 切换账号后的重新载入：底色与切换遮罩一致，遮罩由 #phone 开头的脚本画出（见 js/99m-maskacct.js） */try{var w=+(sessionStorage.getItem('rl_macsw')||0),o=JSON.parse(sessionStorage.getItem('rl_macsw_ov')||'null');if(w&&o&&Date.now()-w<20000){h.classList.add('rl-macsw');if(o.bg)h.style.background=o.bg;}}catch(e){}setTimeout(function(){h.classList.add('rl-ready')},15000);})();</script>
+<script>/* 启动看护（2026-12-18）：开机 20 秒后仍未进入桌面（脚本下载停滞、本机数据读取过久、启动脚本出错）时，不再停在空白页面，显示说明与「重新加载」「安全模式」。
+   只显示提示，不改动任何记录；之后启动完成会自动收起。普通写法（不用新语法），在任何外部脚本之前运行，所以脚本下载卡住时也能出现。 */
+(function(){if(window.parent!==window)return;var W=20000,t0=Date.now();
+function has(id){return !!document.getElementById(id);}
+function ok(){return !!window.__rlBooted||has('rlsFail')||has('rlBootFail')||has('rlsEmpty');}
+function hide(){var d=document.getElementById('rlWd');if(d&&d.parentNode)d.parentNode.removeChild(d);}
+function ua(){var u=navigator.userAgent||'',c=/Chrome\/(\d+)/.exec(u),a=/Android ([\d.]+)/.exec(u),w=/; wv\)/.test(u);return (c?(w?'WebView ':'Chrome ')+c[1]:'')+(a?' · Android '+a[1]:'');}
+function show(){if(ok()||has('rlWd'))return;var st=window.__rlStage||'net',sec=Math.round((Date.now()-t0)/1000);
+  var why={net:'部分程序文件尚未下载完成，可能是网络连接较慢或不稳定。',store:'本机数据读取时间过长。',scripts:'部分程序文件尚未载入完成。'}[st]||'启动未能完成。';
+  var d=document.createElement('div');d.id='rlWd';
+  d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:#efefef;font:14px/1.7 -apple-system,system-ui,sans-serif;color:#555;text-align:center;padding:30px;box-sizing:border-box';
+  var b='display:inline-block;border:1px solid #bbb;border-radius:16px;padding:7px 22px;font-size:13px;color:#333;margin:0 5px;cursor:pointer;background:#fff';
+  d.innerHTML='<div style="max-width:300px"><div style="font-size:15px;color:#333;margin-bottom:6px">小雨机尚未完成启动</div><div style="font-size:12px;color:#888;margin-bottom:4px">'+why+'</div><div style="font-size:12px;color:#888;margin-bottom:20px">数据仍完整保存在本机。请重新加载；多次仍未成功时，请使用安全模式。</div>'
+   +'<span style="'+b+'" onclick="location.reload()">重新加载</span><span style="'+b+'" onclick="rlSafe()">安全模式</span>'
+   +'<div style="margin-top:16px"><span style="font-size:12px;color:#999;text-decoration:underline;cursor:pointer" onclick="rlWdWait()">继续等待</span></div>'
+   +'<div style="font-size:11px;color:#aaa;margin-top:18px;word-break:break-all">'+(typeof APP_VER==='string'?APP_VER:'—')+' · '+st+' · '+sec+' 秒'+(ua()?' · '+ua():'')+'</div></div>';
+  (document.body||document.documentElement).appendChild(d);}
+/* 安全模式：本次启动不播放开屏，并清除程序文件缓存、从网络重新取得页面（不清除任何记录） */
+window.rlSafe=function(){try{sessionStorage.setItem('rl_safe',String(Date.now()));}catch(e){}var gone=0,go=function(){if(gone)return;gone=1;location.replace(location.pathname+'?u='+Date.now());};
+  try{if(window.caches&&caches.delete){caches.delete('rp-asset-v1').then(go,go);setTimeout(go,2000);return;}}catch(e){}go();};
+window.rlWdWait=function(){hide();setTimeout(show,W);};
+setTimeout(show,W);try{window.addEventListener('rlboot',function(){hide();});}catch(e){}
+setInterval(function(){if(has('rlWd')&&ok())hide();},1000);})();</script>
+<!-- 基础 · 桌面 · 聊天 · 表情 / 心声 -->
+<link rel="stylesheet" href="./css/bundles/styles-01.css">
+<!-- 钱包 · 图片链接 · 世界书 · 与你 · 日期 · 应用美化 · 头像库 -->
+<link rel="stylesheet" href="./css/bundles/styles-02.css">
+<!-- 外卖 · 预设 · 群聊 · 夜间修正 · 电话 · 角色主页 · 应用商店 · 团团 · 仓库投稿 -->
+<link rel="stylesheet" href="./css/bundles/styles-03.css">
+<!-- 红包 / 转账 · 联机 · 小剧场 · iOS 适配 · 音乐 · 相册 · 查手机 · 组件编辑 -->
+<link rel="stylesheet" href="./css/bundles/styles-04.css">
+<!-- 2026.12.21-voicemail：电话 › 语音留言（js/99vm-voicemail.js） -->
+<link rel="stylesheet" href="./css/voicemail~2b3b6898.css">
+<!-- 2026.12.15-sms：短信线程仿 iOS 信息（只作用于 #smsThread.sio；js/99sm-smsios.js） -->
+<link rel="stylesheet" href="./css/bundles/styles-05.css">
+<!-- 2026.12.15-peeklock：查手机锁屏仿 iOS（js/99pk-peeklock.js） -->
+<link rel="stylesheet" href="./css/peeklock~e3815c21.css">
+<!-- 2026.12.18-lockios：小雨机锁屏仿 iOS（js/99lk-lockios.js） -->
+<link rel="stylesheet" href="./css/bundles/styles-06.css">
+<!-- 卡片 · 正则 · 论坛 · 看图 · 翻译 / 长按 -->
+<link rel="stylesheet" href="./css/bundles/styles-07.css">
+<!-- 游戏机：game.css 启动时加载（聊天里的游戏邀请卡片要用）；各游戏的 gm-*.css 为按需载入组 games（rel="rl-lazy"，打开游戏机时由 RLLazy 原地启用，层叠顺序不变） -->
+<link rel="stylesheet" href="./css/game~30bfbc47.css">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-ddz.css?v=82be84117e">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-liar.css?v=4172dfec73">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-fxq.css?v=3ef79b4b1d">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-bombcat.css?v=fe7f0bbc2c">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-dfw.css?v=6bbeee051b">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-lrs.css?v=09dc308ff7">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-jbs.css?v=f29ca01f93">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-soup.css?v=c7c4d651d7">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-nhwc.css?v=5878bb68de">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-ktv.css?v=a295ff8838">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-tyt.css?v=6d14e36a7b">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-billiards.css?v=f223aebb6b">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-xiangqi.css?v=177c69b419">
+<link rel="rl-lazy" data-lazy="games" href="css/gm-mj.css?v=c3eef30a2b">
+<!-- 多人线下 · 信笺 · 提问箱 · 亲密空间 · 名片 -->
+<link rel="stylesheet" href="./css/bundles/styles-08.css">
+<!-- 本机素材库 · 新应用（2026-12-06） -->
+<link rel="stylesheet" href="./css/rlx~5997a39c.css">
+<!-- css/book.css（Book / Video）为按需载入组 book，第一次打开时启用 -->
+<link rel="rl-lazy" data-lazy="book" href="css/book.css?v=bcc428d555">
+<link rel="rl-lazy" data-lazy="book" href="css/vidchat.css?v=3f741f14d5">
+<link rel="stylesheet" href="./css/bundles/styles-09.css">
+<!-- 家园：css/home-pixel.css 为按需载入组 hm，第一次打开家园时启用 -->
+<link rel="rl-lazy" data-lazy="hm" href="css/home-pixel.css?v=0d5fbc1b30">
+<link rel="rl-lazy" data-lazy="hm" href="css/hm-pets.css?v=75454e8e92">
+<link rel="rl-lazy" data-lazy="hm" href="css/hm-upload.css?v=f5776f59fb">
+<!-- 塔罗牌：css/tarot0.css 启动时加载（牌面线条与桌面组件「每日一牌」）；css/tarot.css 为按需载入组 tarot，第一次打开塔罗牌时启用 -->
+<link rel="stylesheet" href="./css/tarot0~fff13e25.css">
+<link rel="rl-lazy" data-lazy="tarot" href="css/tarot.css?v=845de80b83">
+<!-- 旅行：css/travel.css 为按需载入组 trv，第一次打开旅行时启用 -->
+<link rel="rl-lazy" data-lazy="trv" href="css/travel.css?v=7a632b5c2b">
+<!-- 2026-12-20 关系网：css/relnet.css 为按需载入组 rnet，第一次打开关系网时启用 -->
+<link rel="rl-lazy" data-lazy="rnet" href="css/relnet.css?v=c061848695">
+<!-- 2026-12-20 电台：css/radio.css 为按需载入组 rdo，第一次打开电台时启用 -->
+<link rel="rl-lazy" data-lazy="rdo" href="css/radio.css?v=a96d161d04">
+<!-- 钥匙口袋：css/keys.css 为按需载入组 kp，第一次打开钥匙口袋时启用 -->
+<link rel="rl-lazy" data-lazy="kp" href="css/keys.css?v=268d291657">
+<link rel="stylesheet" href="./css/bundles/styles-10.css">
+<!-- 抖音：css/douyin.css 为按需载入组 dyv，第一次打开抖音时启用 -->
+<link rel="rl-lazy" data-lazy="dyv" href="css/douyin.css?v=9dabab55c1">
+<link rel="rl-lazy" data-lazy="dyv" href="css/dyshop.css?v=925f20bc46">
+<!-- 2026.12.21 wwlive：她自己开播（普通直播 / 带货直播）与路人主播直播间，同在按需载入组 dyv -->
+<link rel="rl-lazy" data-lazy="dyv" href="css/dylive.css?v=162fbe93d4">
+<!-- 闲鱼：css/xianyu.css 为按需载入组 xy，第一次打开闲鱼时启用 -->
+<link rel="rl-lazy" data-lazy="xy" href="css/xianyu.css?v=ab4452259f">
+<!-- 2026.12.20-shop 逛街：css/gj.css 为按需载入组 gj，第一次打开逛街时启用 -->
+<link rel="rl-lazy" data-lazy="gj" href="css/gj.css?v=e5c1c8e1dc">
+<link rel="stylesheet" href="./css/bundles/styles-11.css">
+<link rel="rl-lazy" data-lazy="kc" href="css/kitchen.css?v=504cc63cd8">
+<link rel="stylesheet" href="./css/bundles/styles-12.css">
+<!-- 语音厅：css/voicehall.css 为按需载入组 vh，第一次打开语音厅时启用 -->
+<link rel="rl-lazy" data-lazy="vh" href="css/voicehall.css?v=631712e3d2">
+<link rel="stylesheet" href="./css/bundles/styles-13.css">
+<!-- 2026-12-11 2315：默认头像统一为光环天使小人 av6（圆形），放在所有样式之后 -->
+<link rel="stylesheet" href="./css/defav~614e6788.css">
+<!-- 2026-12-12 1310：与你整体界面精修（顶栏 / 页眉 / 见面页 / 设置层 / 多人线下正文），不改角色卡与章节卡，放在最后 -->
+<link rel="stylesheet" href="./css/yuni-polish~79a84436.css">
+<!-- 2026.12.13-unsent2：私聊 · 小抽屉（未寄出的话；js/99us-unsent.js） -->
+<link rel="stylesheet" href="./css/unsent~d24fde16.css">
+<!-- 2026.12.13-memwater2：记忆 › 水面视图（记忆湖） -->
+<link rel="stylesheet" href="./css/memwater~ee2e6aad.css">
+<!-- 2026.12.13-wsmall：线下 · 自定义文风（js/99ws-wstyle.js） -->
+<link rel="stylesheet" href="./css/wstyle~60cd1850.css">
+<!-- 2026.12.13-pay：外卖 / 购物 · 请 TA 代付（js/99df-daifu.js） -->
+<link rel="stylesheet" href="./css/daifu~ed34a62a.css">
+<!-- 2026.12.13-games：私聊 ＋ 面板 › 游戏（真心话大冒险 / 默契挑战 / 好奇卡 / 魔法卡；js/99rg-rgame.js） -->
+<link rel="stylesheet" href="./css/rgame~a521d770.css">
+<!-- 2026.12.13-touch：反查手机 · TA 动手（js/99tc-touch.js） -->
+<link rel="stylesheet" href="./css/touch~82968e0b.css">
+<!-- 2026.12.13-mem：记忆 第一步（两本账分类、通话记忆、副 API、记忆发送不再遗漏） -->
+<link rel="stylesheet" href="./css/memx~c06f961b.css">
+<!-- 2026.12.15-craft：手作引擎常驻样式（聊天作品卡片）；手工台本体样式为按需载入组 craft -->
+<link rel="stylesheet" href="./css/steplab0~c96cfd62.css">
+<link rel="rl-lazy" data-lazy="craft" href="css/steplab.css?v=e413d8e367">
+<link rel="rl-lazy" data-lazy="craft" href="css/craft.css?v=71aae0cd18">
+<link rel="stylesheet" href="./css/wishes~3ce5a567.css">
+<!-- 2026.12.25-xmas：圣诞 2026 常驻样式（下雪、桌面入口、圣诞信笺、候选装饰）；活动页样式 xmas.css 为按需载入组 xmas -->
+<link rel="stylesheet" href="./css/xmas0~d6204f9b.css">
+<link rel="rl-lazy" data-lazy="xmas" href="css/xmas.css?v=6b38394f3b">
+<link rel="stylesheet" href="./css/bundles/styles-14.css">
+<!-- 2026.12.21-wwcss：CSS 编辑页实时预览 · 美化 › 图标 › 批量更换 -->
+<link rel="stylesheet" href="./css/bundles/styles-15.css">
+<!-- 2026.12.21-rbridge：现实桥（js/99rb-rbridge.js） -->
+<link rel="stylesheet" href="./css/bundles/styles-16.css">
+<!-- 2026.12.21-timem：时光机（js/99sj-timem.js） -->
+<link rel="stylesheet" href="./css/bundles/styles-17.css">
+<!-- 2026.12.22-wish：收藏合并聊天记录（js/99fb-favrec.js）· 故事之外自定义文风（js/99xt-xjtone.js）· 文字图片（js/99tp-txtimg.js） -->
+<link rel="stylesheet" href="./css/bundles/styles-18.css">
+<!-- 2026.12.22-yncfg：与你 · 总设置（js/99yg-yncfg.js） -->
+<link rel="stylesheet" href="./css/yncfg~b8104f0f.css">
+<!-- 2026.12.19-icoinl：默认主题桌面贴纸图标已内嵌为 data URI（160px WebP，随脚本一起由 Service Worker 缓存），打开即显示，不再单独下载 /img 图标 -->
+<link rel="preload" as="script" href="./js/core/00s-splash~a88d85d2.js"><link rel="preload" as="script" href="./js/core/00a-store~ffad7c87.js"><link rel="preload" as="script" href="./js/core/00-core~1784b6d8.js"><link rel="preload" as="script" href="./js/chat/01-chat~79c192a4.js"><link rel="preload" as="script" href="./js/features/02-widgets~5a71955e.js"><link rel="preload" as="script" href="./js/features/03-xinsheng~34072277.js"><link rel="preload" as="script" href="./js/core/04-store-api~a3c65f1d.js"><link rel="preload" as="script" href="./js/features/05-forum-api~def84f6a.js"><link rel="preload" as="script" href="./js/features/06-skin~a3976000.js"><link rel="preload" as="script" href="./js/features/07-icons~c8205dda.js"><link rel="preload" as="script" href="./js/features/08-stickers~71c91ee8.js"><link rel="preload" as="script" href="./js/features/09-music-core~79d4169a.js"><link rel="preload" as="script" href="./js/features/10-theme~3f4b5cda.js"><link rel="preload" as="script" href="./js/features/11-look-io~5ba6e788.js"><link rel="preload" as="script" href="./js/features/12-cards~09c3496e.js"><link rel="preload" as="script" href="./js/features/13-store~2d58de1f.js"><link rel="preload" as="script" href="./js/features/14-css-font~dd858775.js"><link rel="preload" as="script" href="./js/features/15-yuni~4bb799bf.js"><link rel="preload" as="script" href="./js/features/16-chat-ui~12a0741e.js"><link rel="preload" as="script" href="./js/features/17-profile-world-memory~eee26a3f.js"><link rel="preload" as="script" href="./js/features/18-music-forum-memo~f3b1ca02.js"><link rel="preload" as="script" href="./js/features/19-chat-x~aea93bb2.js"><link rel="preload" as="script" href="./js/features/21-wallet~ae89dec8.js"><link rel="preload" as="script" href="./js/features/22-worldbook~17979e25.js"><link rel="preload" as="script" href="./js/features/20-stk-xs~e4cd89a2.js"><link rel="preload" as="script" href="./js/features/23-imgurl~0eab8898.js"><link rel="preload" as="script" href="./js/features/24-date~f20d38fc.js"><link rel="preload" as="script" href="./js/features/25-import-docs~fb05edf9.js"><link rel="preload" as="script" href="./js/features/26-appcss~67f88734.js"><link rel="preload" as="script" href="./js/features/27-avlib~5bf2b7a8.js"><link rel="preload" as="script" href="./js/features/28-store-x~59fa7d5b.js"><link rel="preload" as="script" href="./js/features/29-appstore~aabab405.js"><link rel="preload" as="script" href="./js/features/30-waimai~1c87d169.js"><link rel="preload" as="script" href="./js/features/30b-phf~b00e50eb.js"><link rel="preload" as="script" href="./js/features/31-preset~8fa34a7b.js"><link rel="preload" as="script" href="./js/chat/32-group~787fbef3.js"><link rel="preload" as="script" href="./js/features/33-call~dc0fd429.js"><link rel="preload" as="script" href="./js/features/34-charpage~89a3b4b3.js"><link rel="preload" as="script" href="./js/features/35-png-io~4e0157ef.js"><link rel="preload" as="script" href="./js/features/36-tuanzi~039d8dda.js"><link rel="preload" as="script" href="./js/features/37-dl~9b44cfef.js"><link rel="preload" as="script" href="./js/features/38-store-post~476fb8a3.js"><link rel="preload" as="script" href="./js/features/39-store-notes~9a050751.js"><link rel="preload" as="script" href="./js/features/39-csstpl~721c5da4.js"><link rel="preload" as="script" href="./js/features/40-hb~27e4eca4.js"><link rel="preload" as="script" href="./js/features/41-online~13b3ca5b.js"><link rel="preload" as="script" href="./js/features/42-netease~79d52a08.js"><link rel="preload" as="script" href="./js/features/43-splash-set~bdb7a2b8.js"><link rel="preload" as="script" href="./js/features/44-album~f0329f64.js"><link rel="preload" as="script" href="./js/features/45-peek~6f5eb14a.js"><link rel="preload" as="script" href="./js/features/46-cwedit~d5b1b3e1.js"><link rel="preload" as="script" href="./js/features/47-hbwx~c2ea54b0.js"><link rel="preload" as="script" href="./js/features/48-friends~5de7851e.js"><link rel="preload" as="script" href="./js/features/50-msel~15f1ba71.js"><link rel="preload" as="script" href="./js/features/51-tel~863e66ab.js"><link rel="preload" as="script" href="./js/features/52-letter-card~9b336a7e.js"><link rel="preload" as="script" href="./js/features/53-look-preset~117daf04.js"><link rel="preload" as="script" href="./js/features/54-stk-set~dde725e9.js"><link rel="preload" as="script" href="./js/features/55-xs-html~35816764.js"><link rel="preload" as="script" href="./js/features/56-fold~dcf22854.js"><link rel="preload" as="script" href="./js/features/57-bub~e93bb21c.js"><link rel="preload" as="script" href="./js/features/58-back~d08ea001.js"><link rel="preload" as="script" href="./js/features/59-xjc~559ae00a.js"><link rel="preload" as="script" href="./js/features/60-vecmem~cc951e1a.js"><link rel="preload" as="script" href="./js/features/61-memflow~083cbfa1.js"><link rel="preload" as="script" href="./js/features/62-olchar~2e74aebd.js"><link rel="preload" as="script" href="./js/features/60-regex~c62ee99d.js"><link rel="preload" as="script" href="./js/features/65-homefit~e75a2743.js"><link rel="preload" as="script" href="./js/features/64-lang~9e125ac3.js"><link rel="preload" as="script" href="./js/features/66-callback~b9650072.js"><link rel="preload" as="script" href="./js/features/67-kbfix~5149d8f0.js"><link rel="preload" as="script" href="./js/features/68-homepos~3f391593.js"><link rel="preload" as="script" href="./js/features/69-stk~d7b9b7ab.js"><link rel="preload" as="script" href="./js/features/72-wbapp~020b7fc5.js"><link rel="preload" as="script" href="./js/features/70-chatfeat~736908ae.js"><link rel="preload" as="script" href="./js/features/71-callpip~c93a1f06.js"><link rel="preload" as="script" href="./js/features/73-ghsync~d70cfa5c.js"><link rel="preload" as="script" href="./js/features/74-smsx~9845fe88.js"><link rel="preload" as="script" href="./js/features/76-forumx~d8b103b2.js"><link rel="preload" as="script" href="./js/features/77-forumnp~5a4f583f.js"><link rel="preload" as="script" href="./js/features/78-filepick~bf59e30d.js"><link rel="preload" as="script" href="./js/features/79-hxguard~b2c3d16f.js"><link rel="preload" as="script" href="./js/features/80-chatfs~aa2d4df3.js"><link rel="preload" as="script" href="./js/features/81-momctx~bb110f88.js"><link rel="preload" as="script" href="./js/features/81-smfix~4934537c.js"><link rel="preload" as="script" href="./js/features/82-customcode~c6de5d5e.js"><link rel="preload" as="script" href="./js/features/83-xsprompt~a3b9559d.js"><link rel="preload" as="script" href="./js/features/84-tspos~a4f90de2.js"><link rel="preload" as="script" href="./js/features/86-imgview~fdda6684.js"><link rel="preload" as="script" href="./js/features/85-stksplit~091f2bba.js"><link rel="preload" as="script" href="./js/features/87-usage~f92d1f2b.js"><link rel="preload" as="script" href="./js/features/88-qinshu~06e6ad89.js"><link rel="preload" as="script" href="./js/features/89-proactive~126e34cf.js"><link rel="preload" as="script" href="./js/features/91-fnote~2806142a.js"><link rel="preload" as="script" href="./js/features/92-fxsoc~2980f21a.js"><link rel="preload" as="script" href="./js/games/93-game0~49964de2.js"><link rel="preload" as="script" href="./js/features/98-groupoff~099b3a02.js"><link rel="preload" as="script" href="./js/features/99-sharepick~71a78d4c.js"><link rel="preload" as="script" href="./js/features/99m-maskacct~d148cad2.js"><link rel="preload" as="script" href="./js/features/99mc-d~c3201cc6.js"><link rel="preload" as="script" href="./js/features/94f-evstyle~4560e379.js"><link rel="preload" as="script" href="./js/features/94-envelope~1a69a02e.js"><link rel="preload" as="script" href="./js/features/94i-evimg~16b487aa.js"><link rel="preload" as="script" href="./js/features/95-anonask~a1d6e135.js"><link rel="preload" as="script" href="./js/features/97-qinmi~c4f9c937.js"><link rel="preload" as="script" href="./js/features/96-npc-card~282ba3c8.js"><link rel="preload" as="script" href="./js/features/99-dyni~bb63766d.js"><link rel="preload" as="script" href="./js/features/99u-update~6e6c9cb0.js"><link rel="preload" as="script" href="./js/features/99b-noblink~72204ea2.js"><link rel="preload" as="script" href="./js/features/99x-xsfield~bbfb9ff4.js"><link rel="preload" as="script" href="./js/features/99p-promom~235ab64a.js"><link rel="preload" as="script" href="./js/features/99s-skit~1c977af6.js"><link rel="preload" as="script" href="./js/features/99n-narr~c55b69fb.js"><link rel="preload" as="script" href="./js/features/99w-pay~938a7e82.js"><link rel="preload" as="script" href="./js/features/99f-libs~fde89734.js"><link rel="preload" as="script" href="./js/features/99g-misc~9742484b.js"><link rel="preload" as="script" href="./js/features/99y-trui~7ff5852b.js"><link rel="preload" as="script" href="./js/features/99tb-trbtn~710b6128.js"><link rel="preload" as="script" href="./js/features/99xt-xstr~a766abdd.js"><link rel="preload" as="script" href="./js/features/99fn-fnpc~89977006.js"><link rel="preload" as="script" href="./js/features/99gx-grpx~48f11410.js"><link rel="preload" as="script" href="./js/features/99rv-rvphone~431da661.js"><link rel="preload" as="script" href="./js/features/99mu-musheet~6ee877db.js"><link rel="preload" as="script" href="./js/features/99im-import~6e13b978.js"><link rel="preload" as="script" href="./js/books/99r-book0~4254cf69.js"><link rel="preload" as="script" href="./js/features/99zs-zhs~d57133f9.js"><link rel="preload" as="script" href="./js/features/99k-fix6~50621edc.js"><link rel="preload" as="script" href="./js/features/99cl-calllog~88a46743.js"><link rel="preload" as="script" href="./js/features/99ae-momgen~a4c1ca1a.js"><link rel="preload" as="script" href="./js/features/99mt-momtr~7375bfe4.js"><link rel="preload" as="script" href="./js/features/99rg-region~26abfa28.js"><link rel="preload" as="script" href="./js/features/99wt-wxtime~75643f8a.js"><link rel="preload" as="script" href="./js/features/99ca-calendar~ac4ec639.js"><link rel="preload" as="script" href="./js/features/99ci-calimport~31b6b050.js"><link rel="preload" as="script" href="./js/features/99we-weather~8ff1defa.js"><link rel="preload" as="script" href="./js/features/99ro-rose~4837cecf.js"><link rel="preload" as="script" href="./js/features/99hm-home0~d2e8b956.js"><link rel="preload" as="script" href="./js/features/99xh-xhsnote~589e2297.js"><link rel="preload" as="script" href="./js/features/99dy-douyin~683cadab.js"><link rel="preload" as="script" href="./js/features/99wl-whitelist~5e7cd90d.js"><link rel="preload" as="script" href="./js/features/99gr-greet~4eea07b2.js"><link rel="preload" as="script" href="./js/features/99td-taday~1ab7dcbc.js"><link rel="preload" as="script" href="./js/features/99sp-shopdata~0361b6c9.js"><link rel="preload" as="script" href="./js/features/99sp-shop~bc96b76c.js"><link rel="preload" as="script" href="./js/features/99wd-wardrobe~7ced53e1.js"><link rel="preload" as="script" href="./js/features/99xr-xhsapp~da6e2047.js"><link rel="preload" as="script" href="./js/features/99dj-diary~8ee4753f.js"><link rel="preload" as="script" href="./js/features/99dt-diarytr~dbdd597c.js"><link rel="preload" as="script" href="./js/features/90-trlp~6a750a28.js">
+</head>
+<body>
+<div class="phone" id="phone">
+<script>/* 切换账号：在第一帧画出与切换前相同的遮罩，直到聊天页面显示完成（2026-12-09） */(function(){try{var h=document.documentElement;if(!h.classList.contains('rl-macsw'))return;var o=JSON.parse(sessionStorage.getItem('rl_macsw_ov')||'null');if(!o)return;
+var d=document.createElement('div');d.id='mkaBootOv';d.className='mka-ov on';if(o.bg)d.style.background=o.bg;var x=document.createElement('div'),a=document.createElement('span');a.className='mka-ovav';if(o.avbg)a.style.background=o.avbg;
+if(o.av){var i=document.createElement('img');i.alt='';i.src=o.av;a.appendChild(i);}var n=document.createElement('b');n.textContent=o.n||'';if(o.ink)n.style.color=o.ink;var m=document.createElement('small');m.textContent='正在切换账号';if(o.sub)m.style.color=o.sub;
+x.appendChild(a);x.appendChild(n);x.appendChild(m);d.appendChild(x);document.currentScript.parentNode.appendChild(d);}catch(e){}})();</script>
+  <div class="status" id="sbar"><span id="st"></span>
+    <span class="r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2" width="3" height="10" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+    <svg viewBox="0 0 16 12"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.4 10.4 0 0 0 8 .5C5.2.5 2.6 1.6.7 3.5L2 4.9a8.4 8.4 0 0 1 6-2.4zm0 4c1.2 0 2.3.5 3.2 1.2l1.3-1.4A6.6 6.6 0 0 0 8 4.5c-1.7 0-3.3.7-4.5 1.8l1.3 1.4C5.7 7 6.8 6.5 8 6.5zM8 12l2.2-2.3a3.2 3.2 0 0 0-4.4 0z"></path></svg>
+    <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"></rect><rect x="2.5" y="2.5" width="17" height="7" rx="2" id="batFill"></rect><rect x="25" y="4" width="1.6" height="4" rx=".8" opacity=".45"></rect></svg></span></div>
+
+  <div class="pages boot" id="pages">
+    <section class="page"><div class="grid">
+      <div class="wg w4x2 ticket" id="ticket">
+        <div class="main">
+          <div class="tk-lab">ONE-WAY TICKET · 单程票</div>
+          <div class="route"><span class="p" id="tkFrom">我</span><span class="arrow"></span><span class="p" id="tkTo">你</span></div>
+          <div class="tk-row"><div><small>SINCE</small><span id="since">轻点设置</span></div><div><small>TODAY</small><span id="today">—</span></div><div><small>GATE</small>∞</div></div>
+        </div>
+        <div class="stub"><div class="tk-lab">DAY</div><div class="n serif" id="ddN">—</div><div class="code"></div></div>
+      </div>
+
+      <div class="wg w2x2 tape" id="tape">
+        <div class="top"><span>SIDE A</span><span id="tapeT">00:00</span></div>
+        <div class="twin"><div class="reel"></div><span style="width:18px;height:2px;border-radius:2px;background:currentColor;opacity:.4;display:inline-block"></span><div class="reel"></div></div>
+        <div class="ctl"><div style="min-width:0"><div class="song ed" contenteditable="" data-text="song" onclick="event.stopPropagation()">Love wins all</div><div class="art ed" contenteditable="" data-text="artist" onclick="event.stopPropagation()">IU</div></div><div class="pp" id="pp"><svg class="ii" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6L18 12z"></path></svg></div></div>
+      </div>
+      <div class="app" data-app="chat"></div><div class="app" data-app="profile"></div><div class="app" data-app="world"></div><div class="app" data-app="memory"></div>
+      <div class="app" data-app="yuni"></div>
+      <div class="app" data-app="memo"></div><div class="app" data-app="forum"></div>
+      <div class="app" data-app="music"></div><div class="app" data-app="tel"></div><div class="app" data-app="sms"></div>
+      <div class="wg w4x2 letter" onclick="openChat()">
+        <div class="env"><div class="seal"><svg class="ii" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7 2.3c0 5.1-7 9.4-7 9.4z"></path></svg></div><span class="ub" id="ub"></span></div>
+        <div class="tx"><div><small id="lFrom">A LETTER FROM TA</small><div class="msg" id="lMsg">今天有没有想我一下下？</div></div>
+          <div class="ft"><span id="lTime">刚刚</span><span class="rp">回信</span></div></div>
+      </div>
+    </div></section>
+  </div>
+  <div id="wgStore" hidden="">
+      <div class="wg w2x2 hey sft w3hey" onclick="w3Tap(event,'hey')"><div class="sc w3hc"><div class="w3hr"><div class="hv" id="heyAv"></div><div class="w3ph" data-img="heyPh" data-noup=""></div></div><b class="w3hn ed" contenteditable="" data-text="hey" data-f="14,7" onclick="event.stopPropagation()">Angel's love</b></div></div>
+      <div class="wg w2x2 song sft"><div class="swin"><div class="sbar"><i></i><i></i><i></i></div><span class="hb"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"></path></svg></span><div class="sp" data-img="song"></div><div class="sf"><span class="ed" contenteditable="" data-text="song" onclick="event.stopPropagation()">our song</span><span class="pb" onclick="event.stopPropagation()"></span></div></div></div>
+      <div class="wg w4x2 pcard sft"><div class="pc2"><span class="plu">+</span><div class="pt"><div class="pa" id="pcAv"><i></i></div><div><b id="pcN">TA</b><small class="ed" contenteditable="" data-text="pcs" onclick="event.stopPropagation()">online</small></div></div><div class="ps"><div><b class="ed" contenteditable="" data-text="pc1" onclick="event.stopPropagation()">42</b><small>posts</small></div><div><b class="ed" contenteditable="" data-text="pc2" onclick="event.stopPropagation()">128</b><small>likes</small></div><div><b class="ed" contenteditable="" data-text="pc3" onclick="event.stopPropagation()">76</b><small>following</small></div></div></div></div>
+      <div class="wg w4x2 tw sft"><div class="tc"><div class="tbn" data-img="twBn"></div><div class="tav" data-img="twAv"></div><span class="tfo ed" contenteditable="" data-text="twFo">Following</span><div class="tin"><div class="tnm"><b class="ed" contenteditable="" data-text="twN">rain</b><svg class="tv" viewBox="0 0 24 24"><path d="M12 2l2.4 1.7 2.9-.2.9 2.8 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-.9 2.8-2.9-.2L12 22l-2.4-1.7-2.9.2-.9-2.8-2.4-1.7.9-2.8-.9-2.8 2.4-1.7.9-2.8 2.9.2z"></path><path d="M8.3 12.2l2.5 2.5 4.9-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg><small class="ed" contenteditable="" data-text="twH">@rainphone</small></div><div class="tbio ed" contenteditable="" data-text="twB">soft days, slow mornings · 只在雨天发呆</div><div class="tst"><span><b class="ed" contenteditable="" data-text="twS1n">214</b> <i class="ed" contenteditable="" data-text="twS1">Following</i></span><span><b class="ed" contenteditable="" data-text="twS2n">1.2K</b> <i class="ed" contenteditable="" data-text="twS2">Followers</i></span></div></div></div></div>
+
+
+
+
+      <div class="wg w2x2 cdn" onclick="cdnTap(event)"><div class="cdbg" data-img="cdbg" data-noup=""></div><div class="cdh"><span id="cdT">距离 新年 还有</span></div><div class="cdm"><b id="cdN">0</b><small id="cdU">天</small></div><div class="cdf" id="cdF">目标日 2027.01.01 周五</div></div>
+      <div class="wg w2x2 days sft"><div class="card"><small class="ed" contenteditable="" data-text="dtt">us against<br>the world</small><div class="fl" id="daysFl"><b>0</b><b>0</b><b>0</b></div><span class="tg">days together</span></div><span class="lab">Rain Widget*</span></div>
+      <div class="wg w4x2 bub2 sft"><div class="br bl"><div class="ba" data-img="bubA"></div><div class="b1"><span class="ed" contenteditable="" data-text="bub2" onclick="event.stopPropagation()">you are my person</span></div></div><div class="br bm"><div class="b2"><span class="ed" contenteditable="" data-text="bub2b" onclick="event.stopPropagation()">and you are mine</span></div><div class="ba" data-img="bubB"></div></div></div>
+      <div class="wg w4x2 trio sft"><div class="pc"><span class="tp"></span><div class="ph" data-img="trio0">轻点添加照片</div></div><div class="pc"><span class="tp"></span><div class="ph" data-img="trio1">轻点添加照片</div></div><div class="pc"><span class="tp"></span><div class="ph" data-img="trio2">轻点添加照片</div></div></div>
+      <div class="wg w2x2 vinyl sft" onclick="musicApp()"><div class="vinfo"><b class="lab">now playing</b><small class="va">轻点 ▶ 播放</small></div><div class="vly"><p class="l0">暂无播放</p><p class="l1"></p></div><div class="vbar"><i></i></div><div class="vctl"><span onclick="event.stopPropagation();MU.prev()"><svg viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6z"></path></svg></span><span class="vpp" onclick="event.stopPropagation();MU.tap()"></span><span onclick="event.stopPropagation();MU.next()"><svg viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6z"></path></svg></span></div></div>
+      <div class="wg w4x2 kaob sft"><div class="row3"><div class="ka"><div class="kc img" id="kaoTa" data-img="kbA"></div><span class="sb ed" contenteditable="" data-text="kb1" onclick="event.stopPropagation()">QwQ</span><span class="nm ed" contenteditable="" data-text="kbn1" id="kaoTaN">TA</span></div><div class="ka"><div class="kc img" id="kaoMe" data-img="kbB"></div><span class="sb ed" contenteditable="" data-text="kb2" onclick="event.stopPropagation()">TvT</span><span class="nm ed" contenteditable="" data-text="kbn2" id="kaoMeN">我</span></div></div><span class="lab ed" contenteditable="" data-text="kblab">Rain Widget*</span></div>
+      <div class="wg w4x2 callb sft" onclick="openChat()"><div class="cb"><div class="ca" id="callAv"></div><div class="ct"><b id="callN">TA</b><small>语音通话</small></div><span class="bt no" onclick="event.stopPropagation();this.closest('.callb').style.opacity=.5">拒绝<svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1 0-1.35C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.73c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"></path></svg></span><span class="bt ok">接听<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"></path></svg></span></div></div>
+      <div class="wg w2x2 pills sft"><div class="pl"><svg viewBox="0 0 24 24" fill="#595959"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><div><b>Location</b><small class="ed" contenteditable="" data-text="plc" onclick="event.stopPropagation()">雨城 · 窗边</small></div></div><div class="pl dk"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.3 22A10 10 0 0 1 9.6 2.4a8 8 0 1 0 10.1 12.9A10 10 0 0 1 12.3 22z"></path></svg><div><b>勿扰模式</b><small class="ed" contenteditable="" data-text="pdnd" onclick="event.stopPropagation()">想你中</small></div></div></div>
+
+      <div class="wg w2x2 heart" onclick="openApp('memory')"><small>心动指数</small><div class="deg serif"><span id="hv">72</span><sup>%</sup></div>
+        <div class="bar2"><i id="hb" style="width:72%"></i></div><div class="lab" id="hl">有点想你</div></div>
+  </div>
+  <span id="pName" hidden=""></span><span id="pStat" hidden=""></span>
+  <div class="editDone" id="editDone">完成</div>
+  <div class="ind" id="ind"><i class="on"></i></div>
+  <div class="dock boot"><div class="app" data-app="settings"></div><div class="app" data-app="theme"></div><div class="app" data-app="store"></div></div>
+
+  <div class="win wxw" id="wxWin"></div>
+  <!-- chat window -->
+  <div class="win" id="chatWin"><div id="cbg" data-img="chatBg" data-noup=""></div>
+    <div class="cwh"><span class="bk" onclick="closeWin('chatWin')">‹</span><div class="ph av" data-img="charAv" onclick="profileEdit(cur)"></div>
+      <div><div class="nm" id="cName">TA</div><div class="ss" id="cStat">在线</div></div><span class="more" onclick="cPop.classList.toggle('show')">···</span></div>
+    <div class="pop" id="cPop"><div onclick="regen()">重新生成回复</div><div onclick="undo()">撤回上一条消息</div><div onclick="summarize('chat')">总结记忆</div><div onclick="clearChat()">清空聊天记录</div></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="inbar"><textarea id="cin" rows="1" placeholder="说点什么…"></textarea><button class="sd" id="csend"></button></div>
+  </div>
+
+  <!-- generic app window -->
+  <div class="win" id="appWin"><div class="wh"><span class="bk" onclick="goBack()">‹</span><h2 id="wTitle"></h2><span id="wAct"></span></div><div class="wb" id="wBody"></div></div>
+
+  <div class="toast" id="toastEl"></div>
+  <input type="file" id="file" accept="image/*" hidden="">
+  <input type="file" id="jfile" accept=".png,.json,image/png,application/json" hidden="">
+  <input type="file" id="cfile" accept=".png,.json,image/png,application/json" hidden="">
+  <input type="file" id="bfile" accept=".json,application/json" hidden="">
+  <div class="sheet" id="sheetEl"><div class="sbg" onclick="closeSheet()"></div><div class="sbox" id="sbox"></div></div>
+</div>
+
+<script>const APP_VER='2026.12.22-r7';</script>
+<!-- 启动：开屏 + 储存层（普通 script，最先执行；由 00a-store 按下面的顺序加载 type="rl" 脚本，顺序不可改） -->
+<script>/* 版本更新后的重新载入（99u-update 设置 rl_updsw）不再播放开屏：仅这一次临时关闭，开屏脚本执行完立即恢复 */(function(){try{var u=+(sessionStorage.getItem('rl_updsw')||0),sf=+(sessionStorage.getItem('rl_safe')||0);if(u)sessionStorage.removeItem('rl_updsw');/* 安全模式（启动看护）同样只关闭这一次开屏 */if(!(u&&Date.now()-u<20000)&&!(sf&&Date.now()-sf<60000))return;if(localStorage.getItem('rl_splash_off')!=='1'){localStorage.setItem('rl_splash_off','1');window.__rlUpdSp=1;}}catch(e){}})();</script>
+<script src="./js/core/00s-splash~a88d85d2.js"></script>
+<script>if(window.__rlUpdSp){try{localStorage.removeItem('rl_splash_off');}catch(e){}window.__rlUpdSp=0;}</script>
+<script src="./js/core/00a-store~ffad7c87.js"></script>
+<!-- 2026.12.22-impfix：所有选择图片 / 文件的入口统一守护（第一次选择即生效、同一文件可再次选择） -->
+<script src="./js/features/00f-filepick~6b4783ac.js"></script>
+<!-- 核心 · 聊天 · 桌面组件 · 心声 · 仓库 / 论坛接口 -->
+<script type="rl" src="./js/core/00-core~1784b6d8.js"></script>
+<script type="rl" src="./js/chat/01-chat~79c192a4.js"></script>
+<script type="rl" src="./js/features/02-widgets~5a71955e.js"></script>
+<script type="rl" src="./js/features/03-xinsheng~34072277.js"></script>
+<script type="rl" src="./js/core/04-store-api~a3c65f1d.js"></script>
+<script type="rl" src="./js/features/05-forum-api~def84f6a.js"></script>
+<!-- 外观：皮肤 · 图标 · 表情 · 音乐核心 · 主题 · 美化导入导出 · 卡片 · 仓库 · CSS / 字体 -->
+<script type="rl" src="./js/features/06-skin~a3976000.js"></script>
+<script type="rl" src="./js/features/07-icons~c8205dda.js"></script>
+<script type="rl" src="./js/features/08-stickers~71c91ee8.js"></script>
+<script type="rl" src="./js/features/09-music-core~79d4169a.js"></script>
+<script type="rl" src="./js/features/10-theme~3f4b5cda.js"></script>
+<script type="rl" src="./js/features/11-look-io~5ba6e788.js"></script>
+<script type="rl" src="./js/features/12-cards~09c3496e.js"></script>
+<script type="rl" src="./js/features/13-store~2d58de1f.js"></script>
+<script type="rl" src="./js/features/14-css-font~dd858775.js"></script>
+<!-- 与你 · 聊天界面 · 档案 / 世界书 / 记忆 · 音乐 / 论坛 / 备忘录 · 聊天扩展 · 钱包 · 世界书书架 · 表情 / 心声 -->
+<script type="rl" src="./js/features/15-yuni~4bb799bf.js"></script>
+<script type="rl" src="./js/features/16-chat-ui~12a0741e.js"></script>
+<script type="rl" src="./js/features/17-profile-world-memory~eee26a3f.js"></script>
+<script type="rl" src="./js/features/18-music-forum-memo~f3b1ca02.js"></script>
+<script type="rl" src="./js/features/19-chat-x~aea93bb2.js"></script>
+<script type="rl" src="./js/features/21-wallet~ae89dec8.js"></script>
+<script type="rl" src="./js/features/22-worldbook~17979e25.js"></script>
+<script type="rl" src="./js/features/20-stk-xs~e4cd89a2.js"></script>
+<!-- 图片链接 · 日期 · 导入 · 应用美化 · 头像库 · 仓库扩展 · 应用商店 · 外卖 · 预设 · 群聊 · 电话 · 角色主页 · PNG · 团团 · 下载 -->
+<script type="rl" src="./js/features/23-imgurl~0eab8898.js"></script>
+<script type="rl" src="./js/features/24-date~f20d38fc.js"></script>
+<script type="rl" src="./js/features/25-import-docs~fb05edf9.js"></script>
+<script type="rl" src="./js/features/26-appcss~67f88734.js"></script>
+<script type="rl" src="./js/features/27-avlib~5bf2b7a8.js"></script>
+<script type="rl" src="./js/features/28-store-x~59fa7d5b.js"></script>
+<script type="rl" src="./js/features/29-appstore~aabab405.js"></script>
+<script type="rl" src="./js/features/30-waimai~1c87d169.js"></script>
+<script type="rl" src="./js/features/30b-phf~b00e50eb.js"></script>
+<script type="rl" src="./js/features/31-preset~8fa34a7b.js"></script>
+<script type="rl" src="./js/chat/32-group~787fbef3.js"></script>
+<script type="rl" src="./js/features/33-call~dc0fd429.js"></script>
+<script type="rl" src="./js/features/34-charpage~89a3b4b3.js"></script>
+<script type="rl" src="./js/features/35-png-io~4e0157ef.js"></script>
+<script type="rl" src="./js/features/36-tuanzi~039d8dda.js"></script>
+<script type="rl" src="./js/features/37-dl~9b44cfef.js"></script>
+<!-- 仓库投稿 / 笔记 · CSS 模板 · 红包 · 联机 · 音乐 · 开屏设置 · 相册 · 查手机 · 组件编辑 · 好友 -->
+<script type="rl" src="./js/features/38-store-post~476fb8a3.js"></script>
+<script type="rl" src="./js/features/39-store-notes~9a050751.js"></script>
+<script type="rl" src="./js/features/39-csstpl~721c5da4.js"></script>
+<script type="rl" src="./js/features/40-hb~27e4eca4.js"></script>
+<script type="rl" src="./js/features/41-online~13b3ca5b.js"></script>
+<script type="rl-lazy" data-lazy="qr" src="./js/features/42-qr~b8a0fcd2.js"></script>
+<script type="rl" src="./js/features/42-netease~79d52a08.js"></script>
+<script type="rl" src="./js/features/43-splash-set~bdb7a2b8.js"></script>
+<script type="rl" src="./js/features/44-album~f0329f64.js"></script>
+<script type="rl" src="./js/features/45-peek~6f5eb14a.js"></script>
+<script type="rl" src="./js/features/46-cwedit~d5b1b3e1.js"></script>
+<script type="rl" src="./js/features/47-hbwx~c2ea54b0.js"></script>
+<script type="rl" src="./js/features/48-friends~5de7851e.js"></script>
+<!-- 多选 · 电话 / 短信 · 信纸卡片 · 美化预设 · 表情设置 · 心声 HTML · 折叠 · 气泡 · 返回 · 小剧场 · 记忆 · 联机角色 · 正则 -->
+<script type="rl" src="./js/features/50-msel~15f1ba71.js"></script>
+<script type="rl" src="./js/features/51-tel~863e66ab.js"></script>
+<script type="rl" src="./js/features/52-letter-card~9b336a7e.js"></script>
+<script type="rl" src="./js/features/53-look-preset~117daf04.js"></script>
+<script type="rl" src="./js/features/54-stk-set~dde725e9.js"></script>
+<script type="rl" src="./js/features/55-xs-html~35816764.js"></script>
+<script type="rl" src="./js/features/56-fold~dcf22854.js"></script>
+<script type="rl" src="./js/features/57-bub~e93bb21c.js"></script>
+<script type="rl" src="./js/features/58-back~d08ea001.js"></script>
+<script type="rl" src="./js/features/59-xjc~559ae00a.js"></script>
+<script type="rl" src="./js/features/60-vecmem~cc951e1a.js"></script>
+<script type="rl" src="./js/features/61-memflow~083cbfa1.js"></script>
+<script type="rl" src="./js/features/62-olchar~2e74aebd.js"></script>
+<script type="rl" src="./js/features/60-regex~c62ee99d.js"></script>
+<!-- 63-iosfix.js 已并入 67-kbfix.js -->
+<!-- 适配与补丁：桌面适配 · 语言 · 回电 · 键盘 · 桌面位置 · 表情 · 世界书 App · 聊天功能 · 通话小窗 -->
+<script type="rl" src="./js/features/65-homefit~e75a2743.js"></script>
+<script type="rl" src="./js/features/64-lang~9e125ac3.js"></script>
+<script type="rl" src="./js/features/66-callback~b9650072.js"></script>
+<script type="rl" src="./js/features/67-kbfix~5149d8f0.js"></script>
+<script type="rl" src="./js/features/68-homepos~3f391593.js"></script>
+<script type="rl" src="./js/features/69-stk~d7b9b7ab.js"></script>
+<script type="rl" src="./js/features/72-wbapp~020b7fc5.js"></script>
+<script type="rl" src="./js/features/70-chatfeat~736908ae.js"></script>
+<script type="rl" src="./js/features/71-callpip~c93a1f06.js"></script>
+<!-- 同步 · 短信扩展 · 论坛扩展 · 文件选择 · 守卫 · 字号 · 朋友圈上下文 · 模型 · 自定义代码 · 提示词 · 时间戳 · 看图 · 表情拆分 · 用量 · 亲疏 · 主动消息 -->
+<script type="rl" src="./js/features/73-ghsync~d70cfa5c.js"></script>
+<script type="rl" src="./js/features/74-smsx~9845fe88.js"></script>
+<script type="rl" src="./js/features/76-forumx~d8b103b2.js"></script>
+<script type="rl" src="./js/features/77-forumnp~5a4f583f.js"></script>
+<script type="rl" src="./js/features/78-filepick~bf59e30d.js"></script>
+<script type="rl" src="./js/features/79-hxguard~b2c3d16f.js"></script>
+<script type="rl" src="./js/features/80-chatfs~aa2d4df3.js"></script>
+<script type="rl" src="./js/features/81-momctx~bb110f88.js"></script>
+<script type="rl" src="./js/features/81-smfix~4934537c.js"></script>
+<script type="rl" src="./js/features/82-customcode~c6de5d5e.js"></script>
+<script type="rl" src="./js/features/83-xsprompt~a3b9559d.js"></script>
+<script type="rl" src="./js/features/84-tspos~a4f90de2.js"></script>
+<script type="rl" src="./js/features/86-imgview~fdda6684.js"></script>
+<script type="rl" src="./js/features/85-stksplit~091f2bba.js"></script>
+<script type="rl" src="./js/features/87-usage~f92d1f2b.js"></script>
+<script type="rl" src="./js/features/88-qinshu~06e6ad89.js"></script>
+<script type="rl" src="./js/features/89-proactive~126e34cf.js"></script>
+<!-- 论坛通知 · 粉丝互动 -->
+<script type="rl" src="./js/features/91-fnote~2806142a.js"></script>
+<script type="rl" src="./js/features/92-fxsoc~2980f21a.js"></script>
+<!-- 游戏机：轻量入口 93-game0.js 启动时加载（桌面图标、路由、聊天里的游戏邀请卡片）；本体 93-game.js 与各游戏、css/gm-*.css 为按需载入组 games（type="rl-lazy"，启动时不加载，打开游戏机、点开邀请或启动后空闲时由 RLLazy 按原顺序载入，见 00a-store.js） -->
+<script type="rl" src="./js/games/93-game0~49964de2.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/93-game~a48599f3.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/gomoku~4d3af014.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/undercover~ab4d5042.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/ddz~1576ce00.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/liar~8c9f3b7f.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/fxq~23bc4426.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/bombcat~26dc9ca4.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/dfw~01c02c51.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/lrs~d20bd8d7.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/jbs~121abcd5.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/soup~1584b946.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/nhwc~8a7d16b2.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/ktv~a92e5245.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/tyt~015da281.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/billiards~02b4321b.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/xiangqi~d0c27c60.js"></script>
+<script type="rl-lazy" data-lazy="games" src="./js/games/mj~3e54dfa3.js"></script>
+<!-- 多人线下 · 信笺 · 提问箱 · 亲密空间 · 名片（串在前面所有包装之后） -->
+<script type="rl" src="./js/features/98-groupoff~099b3a02.js"></script>
+<!-- 发送给角色：统一的角色选择面板（放在面具账号之前，以便其包装只列出当前账号的联系人） -->
+<script type="rl" src="./js/features/99-sharepick~71a78d4c.js"></script>
+<script type="rl" src="./js/features/99m-maskacct~d148cad2.js"></script>
+<script type="rl" src="./js/features/99mc-d~c3201cc6.js"></script>
+<script type="rl" src="./js/features/94f-evstyle~4560e379.js"></script>
+<script type="rl" src="./js/features/94-envelope~1a69a02e.js"></script>
+<script type="rl" src="./js/features/94i-evimg~16b487aa.js"></script>
+<script type="rl" src="./js/features/95-anonask~a1d6e135.js"></script>
+<script type="rl" src="./js/features/97-qinmi~c4f9c937.js"></script>
+<script type="rl" src="./js/features/96-npc-card~282ba3c8.js"></script>
+<!-- 灵动岛（包装 notifyMsg / applyLook / clEnd / callIncoming） -->
+<script type="rl" src="./js/features/99-dyni~bb63766d.js"></script>
+<!-- 版本更新（冷启动后确认 · 使用中提示） -->
+<script type="rl" src="./js/features/99u-update~6e6c9cb0.js"></script>
+<!-- 聊天列表重画时只让新消息播放出现动画（MutationObserver，挂在 #msgs / #gMsgs / #oMsgs） -->
+<script type="rl" src="./js/features/99b-noblink~72204ea2.js"></script>
+<!-- 心声内容自定义 · 角色主动发布动态 · 聊天中的随机小剧场与番外 · 线上旁白 -->
+<script type="rl" src="./js/features/99x-xsfield~bbfb9ff4.js"></script>
+<script type="rl" src="./js/features/99p-promom~235ab64a.js"></script>
+<script type="rl" src="./js/features/99s-skit~1c977af6.js"></script>
+<script type="rl" src="./js/features/99n-narr~c55b69fb.js"></script>
+<!-- 统一付款方式：零钱 / 银行卡 / 亲属卡 -->
+<script type="rl" src="./js/features/99w-pay~938a7e82.js"></script>
+<!-- 转账 / 红包单笔上限可调（钱包 › 支付设置，2026-12-11） -->
+<script type="rl" src="./js/features/99pl-paylim~85222562.js"></script>
+<!-- 字体库 / 聊天梗分组 · 修正与补充（2026-12-06；文案库 2026-12-18 移除） -->
+<script type="rl" src="./js/features/99f-libs~fde89734.js"></script>
+<script type="rl" src="./js/features/99g-misc~9742484b.js"></script>
+<!-- 译文显示：心声「译」切换 · 长文「译」切换（2026-12-06） -->
+<script type="rl" src="./js/features/99y-trui~7ff5852b.js"></script>
+<!-- 2026.12.13-trbtn：统一的「译」按钮（默认简体中文，轻触看原文；线上聊天气泡与线下除外） -->
+<script type="rl" src="./js/features/99tb-trbtn~710b6128.js"></script>
+<!-- 心声译文补全：模型漏写译文时单独翻译（2026-12-07） -->
+<script type="rl" src="./js/features/99xt-xstr~a766abdd.js"></script>
+<script type="rl" src="./js/features/99fn-fnpc~89977006.js"></script>
+<!-- w1211 角色论坛：拉黑 / 屏蔽 / 屏蔽词 / 删除评论 -->
+<script type="rl" src="./js/books/99bk-fblock~ea6a7aee.js"></script>
+<!-- 群聊：头像设置 · 群主 · 公告发布身份 · 群旁白（fix5） -->
+<script type="rl" src="./js/features/99gx-grpx~48f11410.js"></script>
+<!-- 反查手机 · 查手机两种模式 · 聊天 ⊕ 面板顺序（fix5） -->
+<script type="rl" src="./js/features/99rv-rvphone~431da661.js"></script>
+<!-- 聊天 ⊕ 音乐：本地 / 网易云（fix5） -->
+<script type="rl" src="./js/features/99mu-musheet~6ee877db.js"></script>
+<!-- 导入外部聊天记录与记忆（fix5） -->
+<script type="rl" src="./js/features/99im-import~6e13b978.js"></script>
+<!-- 1915：导入线下记录（与你见面 / 多人线下 设置页） -->
+<script type="rl" src="./js/features/99of-offimport~205b7e2b.js"></script>
+<!-- Book · Video：本机书架 / 视频库与「一起看」（2026-12-06） -->
+<script type="rl" src="./js/books/99r-book0~4254cf69.js"></script>
+<script type="rl-lazy" data-lazy="book" src="./js/books/99r-book~fa3b4306.js"></script>
+<script type="rl-lazy" data-lazy="book" src="./js/features/99v-video~1ec33270.js"></script>
+<script type="rl-lazy" data-lazy="bkx" src="./js/books/bkimp~1ae9704d.js"></script>
+<script type="rl-lazy" data-lazy="bkx" src="./js/books/bkgen~3199bc79.js"></script>
+<script type="rl-lazy" data-lazy="bkx" src="./js/books/bknovel~96d48338.js"></script>
+<!-- fix6：简体中文工具（查手机 / 提问箱「译」）· 重新生成整轮 · 提问箱「译」 -->
+<script type="rl" src="./js/features/99zs-zhs~d57133f9.js"></script>
+<script type="rl" src="./js/features/99k-fix6~50621edc.js"></script>
+<script type="rl" src="./js/features/99cl-calllog~88a46743.js"></script>
+<script type="rl" src="./js/features/99ae-momgen~a4c1ca1a.js"></script>
+<script type="rl" src="./js/features/99mt-momtr~7375bfe4.js"></script>
+<!-- 2026-12-06：中国地区表（地区选择页先查本表） -->
+<script type="rl" src="./js/features/99rg-region~26abfa28.js"></script>
+<!-- fix8：天气与时间感知 -->
+<script type="rl" src="./js/features/99wt-wxtime~75643f8a.js"></script>
+<!-- 2026-12-06：日历、天气 App -->
+<script type="rl" src="./js/features/99ca-calendar~ac4ec639.js"></script>
+<!-- 2026-12-06 1530：日历批量导入（粘贴文本 / .ics） -->
+<script type="rl" src="./js/features/99ci-calimport~31b6b050.js"></script>
+<script type="rl" src="./js/features/99we-weather~8ff1defa.js"></script>
+<!-- 2026-12-06：玫瑰信期 App -->
+<script type="rl" src="./js/features/99ro-rose~4837cecf.js"></script>
+<!-- 家园：轻量入口 99hm-home0.js 启动时加载（桌面图标、路由、聊天提示词【家园】）；本体 99hm-chibi.js（Q 版小人与捏人选项）+ 99hm-home.js + 99hm-pets.js（养宠）为按需载入组 hm -->
+<script type="rl" src="./js/features/99hm-home0~d2e8b956.js"></script>
+<script type="rl-lazy" data-lazy="hm" src="./js/features/99hm-chibi~3855b18e.js"></script>
+<script type="rl-lazy" data-lazy="hm" src="./js/features/99hm-home~51f043e3.js"></script>
+<script type="rl-lazy" data-lazy="hm" src="./js/features/99hm-pets~d2adc58d.js"></script>
+<!-- 家园 · 自定义形象（捏人页「上传」：上传图片代替 Q 版小人，只存本机） -->
+<script type="rl-lazy" data-lazy="hm" src="./js/features/99hm-upload~20e9ed4a.js"></script>
+<!-- fix8：小红书笔记分享 -->
+<script type="rl" src="./js/features/99xh-xhsnote~589e2297.js"></script>
+<script type="rl" src="./js/features/99dy-douyin~683cadab.js"></script>
+<!-- 2026.12.15-xianyu 闲鱼：轻量入口 9xy-xianyu0.js 启动时加载（桌面图标、路由、相册来源、钱包账单图标、聊天提示词【闲鱼】）；本体 9xy-xianyu.js 为按需载入组 xy -->
+<script type="rl" src="./js/features/9xy-xianyu0~670328e2.js"></script>
+<script type="rl-lazy" data-lazy="xy" src="./js/features/9xy-xianyu~1f78e9a3.js"></script>
+<!-- 2026.12.20-shop 逛街：轻量入口 9xs-shop0.js 启动时加载（桌面图标、路由、钱包账单图标、聊天提示词【逛街】）；内置店铺 9xs-shopdata.js 与本体 9xs-shop.js 为按需载入组 gj -->
+<script type="rl" src="./js/features/9xs-shop0~4924ca2c.js"></script>
+<script type="rl-lazy" data-lazy="gj" src="./js/features/9xs-shopdata~047cf3ff.js"></script>
+<script type="rl-lazy" data-lazy="gj" src="./js/features/9xs-shop~0cf23242.js"></script>
+<!-- 2026-12-06 1300：白名单（使用时长上传、月末提醒、账号页状态、作者 / 管理员列表） -->
+<script type="rl" src="./js/features/99wl-whitelist~5e7cd90d.js"></script>
+<!-- 2026-12-06：开场白（线上叙事开场白分段显示、线下选择开场白） -->
+<script type="rl" src="./js/features/99gr-greet~4eea07b2.js"></script>
+<!-- 2026-12-06 1530：私聊顶部头像 → 当前状态与 TA 的一天 -->
+<script type="rl" src="./js/features/99td-taday~1ab7dcbc.js"></script>
+<!-- 2026-12-06：购物 App（内置商店目录 + 主程序） -->
+<script type="rl" src="./js/features/99sp-shopdata~0361b6c9.js"></script>
+<script type="rl" src="./js/features/99sp-shop~bc96b76c.js"></script>
+<script type="rl" src="./js/features/99wd-wardrobe~7ced53e1.js"></script>
+<!-- 2026-12-11：小红书 App（笔记流、发布、评论、角色主页） -->
+<script type="rl" src="./js/features/99xr-xhsapp~da6e2047.js"></script>
+<!-- 抖音：轻量入口 9xd-douyin0.js 启动时加载（桌面图标、路由、聊天提示词【抖音】、私聊卡片「在抖音中查看」）；本体 9xd-douyin.js 为按需载入组 dyv -->
+<script type="rl" src="./js/features/9xd-douyin0~df4d5e5d.js"></script>
+<!-- 2026.12.19-r1：身份分开（rlNpcSafe / rlIdRule）与角色记忆互通（rlXCtx），所有 App 共用 -->
+<script type="rl" src="./js/features/99xa-xapp~3b8675ca.js"></script>
+<script type="rl" src="./js/features/99xg-idguard~74f3ef34.js"></script>
+<script type="rl-lazy" data-lazy="dyv" src="./js/features/9xd-douyin~b4d4ac1c.js"></script>
+<!-- 2026.12.18 dyshop：抖音商城 / 团购 / 抖音钱包 / 直播间卖货，同在按需载入组 dyv，排在 9xd-douyin.js 之后 -->
+<script type="rl-lazy" data-lazy="dyv" src="./js/features/9xd-dyphoto~f69f557e.js"></script>
+<script type="rl-lazy" data-lazy="dyv" src="./js/features/9xd-dyshop~5ac35fcc.js"></script>
+<script type="rl-lazy" data-lazy="dyv" src="./js/features/9xd-dylive~bcca383d.js"></script>
+<!-- 2026-12-11：日记本 App（布面本子书架、仿真翻页、心情、图片、密码、谁可以看与批注、角色日记） -->
+<script type="rl" src="./js/features/99dj-diary~8ee4753f.js"></script>
+<!-- 2026-12-13：日记本「译」切换（trbtn 起默认简体中文，「原文」按钮看原文） -->
+<script type="rl" src="./js/features/99dt-diarytr~dbdd597c.js"></script>
+<!-- 2026.12.13-swap：日记本 · 交换日记（js/99dx-dswap.js，接在日记本之后） -->
+<script type="rl" src="./js/features/99dx-dswap~dc225a5e.js"></script>
+<!-- 2026-12-15：小厨房 App：轻量入口 99kc-kitchen0.js 启动时加载（桌面图标、路由、聊天卡片）；本体 99kc-kitchen.js 与 css/kitchen.css 为按需载入组 kc -->
+<script type="rl" src="./js/features/99kc-kitchen0~634ba1f5.js"></script>
+<script type="rl-lazy" data-lazy="kc" src="./js/features/99kc-kitchen~249972e9.js"></script>
+<!-- 塔罗牌：轻量入口 9xt-tarot0.js 启动时加载（桌面图标、路由、桌面组件「每日一牌」、聊天提示词【塔罗】）；牌组 9xt-tarotdeck.js 与本体 9xt-tarot.js 为按需载入组 tarot -->
+<script type="rl" src="./js/features/9xt-tarot0~e97ee5a1.js"></script>
+<script type="rl-lazy" data-lazy="tarot" src="./js/features/9xt-tarotdeck~61186f3e.js"></script>
+<script type="rl-lazy" data-lazy="tarot" src="./js/features/9xt-tarot~79517db3.js"></script>
+<!-- 2026-12-20 旅行：轻量入口 9xt-travel0.js 启动时加载（桌面图标、路由、相册来源、钱包账单图标、聊天提示词【旅行】与经历时间线）；内置目的地与原创画面 9xt-traveldata.js、本体 9xt-travel.js 为按需载入组 trv -->
+<script type="rl" src="./js/features/9xt-travel0~9b197ddf.js"></script>
+<script type="rl-lazy" data-lazy="trv" src="./js/features/9xt-traveldata~e31b0bfe.js"></script>
+<script type="rl-lazy" data-lazy="trv" src="./js/features/9xt-travel~9921216e.js"></script><!-- 2026-12-20 关系网：轻量入口 9xn-relnet0.js 启动时加载（桌面图标、路由、聊天提示词【关系网】）；本体 9xn-relnet.js 为按需载入组 rnet -->
+<script type="rl" src="./js/features/9xn-relnet0~4d6b07da.js"></script>
+<script type="rl-lazy" data-lazy="rnet" src="./js/features/9xn-relnet~8e59ea71.js"></script><!-- 2026-12-20 电台：轻量入口 9xo-radio0.js 启动时加载（桌面图标、路由、聊天提示词【电台】、经历时间线）；本体 9xo-radio.js 为按需载入组 rdo -->
+<script type="rl" src="./js/features/9xo-radio0~9a7718cc.js"></script>
+<script type="rl-lazy" data-lazy="rdo" src="./js/features/9xo-radio~67a011e0.js"></script>
+<!-- 2026-12-07：联机聊天中添加他人发送的表情 -->
+<script type="rl" src="./js/features/99ss-stksteal~fe31a29c.js"></script>
+<!-- 翻译 / 长按（必须最后加载） -->
+<script type="rl" src="./js/features/90-trlp~6a750a28.js"></script>
+<script type="rl" src="./js/features/99ap-apislots~d7329ab2.js"></script>
+<script type="rl" src="./js/features/99pt-patx~f631b360.js"></script>
+<script type="rl" src="./js/features/99hc-hdcenter~119a7867.js"></script>
+<script type="rl" src="./js/features/99wc-wish~f7abd5d9.js"></script>
+<script type="rl" src="./js/features/99ta-yntime~61c38c1e.js"></script>
+<script type="rl" src="./js/features/99oi-offimg~401f624e.js"></script>
+<script type="rl" src="./js/features/99bx-bakx~c58294c2.js"></script>
+<!-- 2026-12-07：照片不露脸（生图构图与提示词） -->
+<script type="rl" src="./js/features/99nf-noface~5a554725.js"></script>
+<!-- 2026-12-07：时间感知增强 -->
+<script type="rl" src="./js/features/99tm-timemark~66e8b55d.js"></script>
+<script type="rl" src="./js/features/99ym-yunmeng~5d0f1f04.js"></script>
+<script type="rl" src="./js/features/99mj-mojing~433bc3b7.js"></script>
+<script type="rl" src="./js/features/99mjs-sprite~7db2702e.js"></script>
+<!-- 2026-12-09：用户许愿第五批（生图、恢复默认头像、查手机密码与小组件、聊天信息表达频率 / 关系模式 / 聊天界面 / 单独 API、一起听头像） -->
+<script type="rl" src="./js/features/99w5-wish5~a8f66c8a.js"></script>
+<!-- 2026-12-09：用户许愿 A 批（我写的旁白、聊天页好感度、线下心声状态栏、角色发送照片、线下遵循异地恋 / 网恋） -->
+<script type="rl" src="./js/features/99wa-wishA~ffba4dbc.js"></script>
+<script type="rl" src="./js/features/99hp-petchat~ecc21806.js"></script>
+<script type="rl" src="./js/features/99wb-wishB~eed71240.js"></script>
+<!-- 2026-12-09：桌面组件第二组（TA 的消息、好感度、此刻心声、相识天数、邮票、便签、双人合照、今日） -->
+<script type="rl" src="./js/features/99wh-widgets3~9070eb19.js"></script>
+<script type="rl" src="./js/features/99wi-widgets4~2a4349ae.js"></script>
+<script type="rl" src="./js/features/99wk-widgets5~208052a1.js"></script>
+<script type="rl" src="./js/features/99wl-widgets6~25810037.js"></script>
+<script type="rl" src="./js/features/99wj-addwg~b70ab710.js"></script>
+<!-- 2026-12-11 w1211：群聊许愿（聊天记录转发到群、旁观群聊、群聊心声；旁观线下在 98-groupoff.js） -->
+<script type="rl" src="./js/features/99gw-grpwish~f3adf53b.js"></script>
+<!-- 2026-12-11 2315：聊天美化 › 气泡样式（方形 / 胶囊）、列表头像形状（圆形 / 圆角方形 / 方形） -->
+<script type="rl" src="./js/features/99zl-lstbub~3eaae1bf.js"></script>
+<!-- 2026-12-13 memwater：记忆 › 水面视图（记忆湖）；由 17 的 memoryApp 开头 mwHook 挂接 -->
+<script type="rl" src="./js/features/99mw-memwater~5f69cbc5.js"></script>
+<!-- 2026.12.13-unsent2：私聊 · 小抽屉（角色打出又删掉的话，封存后启封；入口在角色主页提问箱下方；01-chat reply 的命名钩子，包装 cpRender） -->
+<script type="rl" src="./js/features/99us-unsent~18411966.js"></script>
+<!-- 2026.12.13-wsmall：线下 · 自定义文风（一对一线下设置页包装 ynSettings；15-yuni ynWriteRule、98-groupoff form/build/goSave 内命名钩子） -->
+<script type="rl" src="./js/features/99ws-wstyle~639fe530.js"></script>
+<!-- 2026.12.13-pay：外卖 / 购物 · 请 TA 代付（结算页「请 TA 代付」→ 选角色 → 私聊代付请求卡片 → TA 回 [代付:同意]/[代付:拒绝]；包装 rlPayBox / rlPayInfo / rlPayRefund / rlReplyNote，经 RLWMX / RLSPX 接入外卖与购物，01-chat 与 16-chat-ui 各加一层 *_99dfdaifu） -->
+<script type="rl" src="./js/features/99df-daifu~4c164381.js"></script>
+<!-- 2026.12.13-games：私聊 ＋ 面板「游戏」；包装 bubble toApi lastText parseState parseLine doAct rlReplyNote reply renderChat -->
+<script type="rl" src="./js/features/99rg-rgame~b7c96472.js"></script>
+<script type="rl" src="./js/features/99tc-touch~9e4afaf9.js"></script>
+<!-- 2026.12.15-craft：手工台。常驻：9xs-steplab0（作品卡片、收到的手作写进系统提示）+ 99ct-craft0（图标、路由）；本体按需载入组 craft：9xs-steplab（手作引擎，可与小厨房共用）、99ct-craftdata（分类数据）、99ct-craft（界面） -->
+<script type="rl" src="./js/features/9xs-steplab0~38e721e3.js"></script>
+<script type="rl" src="./js/features/99ct-craft0~ea3a512a.js"></script>
+<script type="rl-lazy" data-lazy="craft" src="./js/features/9xs-steplab~18966a1b.js"></script>
+<script type="rl-lazy" data-lazy="craft" src="./js/features/99ct-craftdata~524208f7.js"></script>
+<script type="rl-lazy" data-lazy="craft" src="./js/features/99ct-craft~94119fe2.js"></script>
+<!-- 2026.12.13-img：生成图片后台落地（远程链接 → 本机数据；00-core rlImgKeep） -->
+<script type="rl" src="./js/features/99ik-imgkeep~e908d1de.js"></script>
+<!-- 2026.12.13-dsync：日记 · 记忆互通（角色记得自己写过的全部日记；包装 sysPrompt / storyGo / mfBlock，只读日记本数据） -->
+<script type="rl" src="./js/features/99ds-diarysync~89434cf4.js"></script>
+<!-- 2026.12.21 dlock：日记 · 申请查看日记（js/99dl-dlock.js，接在 99ds 之后） -->
+<script type="rl" src="./js/features/99dl-dlock~9677c1d9.js"></script>
+<!-- 2026.12.13-gap：记忆互通补漏（【群聊】、近况、亲密空间 / 家园 7 天；js/99mg-memgap.js） -->
+<script type="rl" src="./js/features/99mg-memgap~34180563.js"></script>
+<!-- 2026.12.13-mem：记忆 第一步；包装 rlGenText memSel sysPrompt settingsApp openInfo memoryApp J.set；须在 99mw-memwater 及其他包装之后 -->
+<script type="rl" src="./js/features/99mx-memx~e8baf692.js"></script>
+<!-- 2026.12.15-sms：短信线程仿 iOS 信息（包装 smsOpen / smsBack；须在 51-tel、74-smsx 之后） -->
+<script type="rl" src="./js/features/99sm-smsios~d5af8f98.js"></script>
+<!-- 2026.12.21-voicemail：电话 › 语音留言（包装 telDial / telIncoming / clRecord，须在 51-tel、61-memflow、66-callback、99-dyni 之后；样式 css/voicemail.css） -->
+<script type="rl" src="./js/features/99vm-voicemail~efb17736.js"></script>
+<!-- 2026.12.15-voicehall：语音厅 App。轻量入口 9xv-voicehall0.js 启动时加载（桌面图标、路由）；本体 9xv-voicehall.js 与 css/voicehall.css 为按需载入组 vh -->
+<script type="rl" src="./js/features/9xv-voicehall0~09f5b295.js"></script>
+<script type="rl-lazy" data-lazy="vh" src="./js/features/9xv-voicehall~ad508661.js"></script>
+<!-- 2026.12.15-peeklock：查手机锁屏仿 iOS，壁纸 / 时钟 / 小组件 / 通知 / 玻璃密码键盘（包装 pkOpen、pkKey、pkPadShow、pkHome，须在 99w5-wish5 之后） -->
+<script type="rl" src="./js/features/99pk-peeklock~9da478e8.js"></script>
+<!-- 2026.12.15-themeimport：整套美化导出 / 导入按格子还原、文件夹、占位、导入结果、备份（js/99ti-themeimport.js，放在 99tg 之前） -->
+<script type="rl" src="./js/features/99ti-themeimport~440849ba.js"></script>
+<!-- 2026.12.15-pngcard：雨窗卡导出「雾散成卡」/ 导入「卡落成雨」动画（js/99rc-raincard.js，包装 saveFile、toast，须在 99ti 之后；卡面画法在 52-letter-card 的 lcDraw） -->
+<script type="rl" src="./js/features/99rc-raincard~29931713.js"></script>
+<!-- 2026.12.15-keys：钥匙口袋。轻量入口 9xp-keys0.js 启动时加载（桌面图标、路由、本机数据库 rl_keys、包装 fetch 记录模型请求的使用日志）；本体 9xp-keys.js 为按需载入组 kp -->
+<script type="rl" src="./js/features/9xp-keys0~48e228a1.js"></script>
+<script type="rl-lazy" data-lazy="kp" src="./js/features/9xp-keys~66d6f836.js"></script>
+<!-- 2026.12.25-xmas：节日活动 · 圣诞 2026（window.rlEvent 活动开关；常驻 js/9xe-xmas0.js + css/xmas0.css；活动页本体 js/9xe-xmas.js + css/xmas.css 为按需载入组 xmas；见 MERGE.md） -->
+<script type="rl" src="./js/features/9xe-xmas0~a57890fa.js"></script>
+<script type="rl-lazy" data-lazy="xmas" src="./js/features/9xe-xmas~0f64c598.js"></script>
+<!-- 2026.12.18-lockios：小雨机锁屏仿 iOS（换上同 id 的 #lock，沿用 lockHash / lockForgot / lockWall；包装 notifyMsg，锁屏期间的新消息显示在锁屏上） -->
+<script type="rl" src="./js/features/99lk-lockios~685b02e2.js"></script>
+<!-- 2026.12.22-lock：锁屏文字颜色与锁屏组件（美化 › 锁屏 › 文字颜色 / 编辑锁屏组件；长按锁屏进入编辑；S lockFg、J lockWg，已加入 LOOK_KEYS / PRESET_KEYS） -->
+<script type="rl" src="./js/features/99lw-lockwg~4b66ebf3.js"></script>
+<!-- 2026.12.13-tag：繁体 / 全角括号的特殊消息标签统一为简体标准写法（js/99tg-tagnorm.js，必须最后加载） -->
+<script type="rl" src="./js/features/99tg-tagnorm~6e64e2da.js"></script>
+<!-- 2026.12.16-panel9：＋ 面板分页（3×3，左右滑动，页码圆点；私聊 / 群聊 / 线上共用）、＋「替TA说」（私聊 / 群聊，不请求模型）、聊天信息顶部「我 — TA」卡片与聊天天数、「添加角色」行；包装 openInfo，须在最后 -->
+<script type="rl" src="./js/features/99p9-plus9~6ef4d754.js"></script>
+<!-- 2026-12-19 wseed 内置内容：轻量入口启动时加载（只登记打开抖音 / 小红书 / 闲鱼前的写入）；数据与图片清单为按需载入组 seed -->
+<script type="rl" src="./js/features/9xz-seed0~bdcfa2de.js"></script>
+<script type="rl-lazy" data-lazy="seed" src="./js/features/9xz-seed~2e89d646.js"></script>
+<!-- 2026.12.19-delforget：她自己删除的消息 / 通话记录 / 线下记录，同时从上下文与记忆里删除（js/99dl-delforget.js） -->
+<script type="rl" src="./js/features/99dl-delforget~60cc2cd8.js"></script>
+<!-- 2026.12.19-albgen：所有生成的图片按来源收进相册（js/99ag-albgen.js） -->
+<script type="rl" src="./js/features/99ag-albgen~083031fe.js"></script>
+<!-- 2026.12.19-fbop：悬浮球透明度（js/99fo-fbop.js，设置 › 悬浮球 › 悬浮球透明度） -->
+<script type="rl" src="./js/features/99fo-fbop~c98817f6.js"></script>
+<!-- 2026.12.20-chatinfo：聊天信息行的位置调整、去掉「添加角色」、「小抽屉」一行、「聊天记录」查找页（js/99cs-chatsrch.js，须在 99p9-plus9.js 之后） -->
+<script type="rl" src="./js/chat/99cs-chatsrch~1b89dcf7.js"></script>
+<!-- 2026.12.20-chatfile：聊天发送文件（js/99fl-chatfile.js，须在 99cs-chatsrch.js 之后）；上帝模式（js/99gd-godmode.js，须在 99fl 之后） -->
+<script type="rl" src="./js/chat/99fl-chatfile~91d2d99d.js"></script>
+<script type="rl" src="./js/features/99gd-godmode~1df6bb59.js"></script>
+<!-- 2026.12.20-gift：聊天「礼物」（js/99gf-giftdata.js 内置礼物与插画、js/99gf-gift.js；须在 99gd 之后） -->
+<script type="rl" src="./js/features/99gf-giftdata~a94b4137.js"></script>
+<script type="rl" src="./js/features/99gf-gift~3cdea7b2.js"></script>
+<!-- 2026.12.21-rbridge：现实桥（js/99rb-rbridge.js，须在 99gd、99gf 之后；包装 sysPrompt gExtSys rlReplyNote rlReplyLines parseLine doAct reply renderChat toApi lastText settingsApp） -->
+<script type="rl" src="./js/features/99rb-rbridge~fab43398.js"></script>
+<!-- 2026.12.21-fwish：角色论坛 · 指定生成（逐帖指定发帖人与内容）、论坛设定（世界观、账号粉丝量与发帖要求）（js/99fw-fwish.js，须在 99fn / 99bk / 99wb 之后） -->
+<script type="rl" src="./js/features/99fw-fwish~fa01ee13.js"></script>
+<!-- 2026.12.21-fdmstk：角色论坛私信 · 表情包（输入栏表情包按钮读聊天的表情库；角色按自己的表情库与「表情包频率」发表情）（js/99fd-fdmstk.js，须在 77-forumnp、99fw-fwish 之后） -->
+<script type="rl" src="./js/features/99fd-fdmstk~4a1ca7af.js"></script>
+<!-- 2026.12.21-fdmmenu：角色论坛私信 · 长按菜单（复制 / 引用 / 编辑 / 重新生成 / 多选 / 删除）与分开的「发送 / 回复」（js/99fe-fdmmenu.js，须在 99fd-fdmstk 之后） -->
+<script type="rl" src="./js/features/99fe-fdmmenu~880f73c1.js"></script>
+<!-- 2026.12.21-fmemenu：论坛 ›「我的」右上角「⋯」菜单（世界书、论坛设定、网友管理、黑名单与屏蔽、切换账号、成人内容、恐怖内容）（js/99fm-fmemenu.js，须在 77-forumnp、99fn、99bk、99fw 之后） -->
+<script type="rl" src="./js/features/99fm-fmemenu~da1811b7.js"></script>
+<!-- 2026.12.21-timem：时光机 App（js/99sj-timem.js，须在 99rb 之后、99zz-acss 之前；包装 bubble toApi lastText） -->
+<script type="rl" src="./js/features/99sj-timem~31c45393.js"></script>
+<!-- 2026.12.22-ring：与你见面 · 戒指（TA 的求婚，js/99rn-ring.js，须在 99wa、99sj 之后；包装 storyGo renderStory rlGenText；2026.12.22-ringphoto 戒指盒照片 img/ringbox-*.webp，不再有滑杆戒指页） -->
+<script type="rl" src="./js/features/99rn-ring~dcbc4c77.js"></script>
+<!-- 2026.12.22-wrap：包裹有十种包装（纸 8 种 + 信封 + 礼物盒） -->
+<!-- 2026.12.22-wrap2：礼物盒配色改为奶白配香槟、雾粉配白、雾蓝配白；缎带蝴蝶结改为产品照 img/bow-champagne.webp、img/bow-white.webp；细绳蝴蝶结改为左右对称 -->
+<!-- 2026.12.22-wrap3：缎带蝴蝶结改回插画风 SVG（产品照 bow-champagne/bow-white.webp 已删除），缎带平整；收下之后段落下方显示横向小卡片（象牙白纸卡 · 包装纸缩略图 · 缎带签「已收下」） -->
+<!-- 2026.12.22-wrap8：拆开之后的礼物盒 / 纸 / 信封重新设计：物品是主角（有照片时为圆角照片，没有照片时为插画小物件，按物品名选图）；礼物盒盒盖斜靠在后面、薄纸露出、蝴蝶结松开落在盒前；纸下错开两张薄纸；信封卡片抽出一半。收藏匣没有照片时用同一套插画。礼物卡片（A 纸卡）不变 -->
+<!-- 2026.12.22-wrap6：礼物卡片（form="card"）重新设计为段落下方居中的一张竖向小卡片：照片窗口、物品名、TA 的那句话（手写体）、「来自 TA」与细长的「收下」；收下后原地变为带对勾的「已收下」，高度不变。礼物盒 / 包裹不变 -->
+<!-- 2026.12.22-wrap5：礼物卡片与礼物盒 / 包裹是两种互相独立的形式，由 TA 在 <gift> 标签里用 form="card" / form="wrap" 决定（都没写时按卡片）：卡片直接在段落下方收下；包裹拆开后在包装里收下，收下后仍是拆开的包装，不再变成卡片 -->
+<!-- 2026.12.22-wrap4：拆开之后礼物落进段落下方的横向小卡片，卡片右侧即「收下」按钮，收下后原地变为「已收下」标记；卡片三款样式（kq-v-a 极简白卡默认 / kq-v-b 拍立得 / kq-v-c 信笺） -->
+<!-- 2026.12.22-keep：与你见面 · TA 交给你的东西 / 收藏匣（js/99kp-keep.js，须在 99rn-ring 之后；包装 storyGo renderStory rlGenText openStory） -->
+<script type="rl" src="./js/features/99kp-keep~de4afefb.js"></script>
+<!-- 2026.12.22-wish：收藏合并聊天记录 · 故事之外自定义文风 · 文字图片（包装 msFav favApp favOpen favDel bubble toApi gExtText rlcMenuX pickChatImg gPickImg，须在 19-chat-x、50-msel、59-xjc、32-group、98-groupoff、99-sharepick、99p9-plus9、99fl-chatfile、99gf-gift 之后） -->
+<script type="rl" src="./js/features/99fb-favrec~8003a99b.js"></script>
+<script type="rl" src="./js/features/99xt-xjtone~3cbbbf36.js"></script>
+<script type="rl" src="./js/features/99tp-txtimg~8737a1fd.js"></script>
+<!-- 2026.12.21-acssall：美化 › App 样式 补齐所有 App（须在全部 App 登记之后） -->
+<script type="rl" src="./js/features/99zz-acss~5e05d9f7.js"></script>
+<!-- 2026.12.21-wwcss：CSS 编辑页实时预览（包装 cssEdit、win，须在最后）· 美化 › 图标 批量更换（包装 iconApp） -->
+<script type="rl" src="./js/features/99zzb-csspv~aa9943e6.js"></script>
+<script type="rl" src="./js/features/99zzc-icbatch~f442d981.js"></script>
+<!-- 2026.12.21-xsfield：心声美化作品 CSS 栏混入 HTML 模板时自动拆分（js/99xs-xspkg.js，须在所有 lkApplyOld / lkSave / stPreview / sxParse / cssEdit 包装之后） -->
+<script type="rl" src="./js/features/99xs-xspkg~038b331c.js"></script>
+<!-- 2026.12.22-wgcolor：内置桌面组件颜色（js/99wm-wgcolor.js + css/wgcolor.css） -->
+<script type="rl" src="./js/features/99wm-wgcolor~3ae40fd3.js"></script>
+<!-- 2026.12.22-xspng：心声美化页 整页导出 / 导入美化 PNG，CSS 文件两行并入 CSS 操作列表（js/99xp-xspng.js，须在所有 cssEdit 包装之后） -->
+<script type="rl" src="./js/features/99xp-xspng~ba05f869.js"></script>
+<!-- 2026.12.22-yncfg：与你 · 总设置（与你主页齿轮键；包装 ynSettings，须在所有往与你见面设置页加行的文件之后） -->
+<script type="rl" src="./js/features/99yg-yncfg~66148eaf.js"></script>
+<!-- 2026.12.21-infofold：聊天信息 / 群聊信息 常用 + 分类入口（js/99cg-infogrp.js，只改显示位置，须在所有往聊天信息里加行的文件之后，放在最后） -->
+<script type="rl" src="./js/features/99cg-infogrp~770e2504.js"></script>
+
+
+</body></html>

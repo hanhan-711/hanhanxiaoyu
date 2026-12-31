@@ -1,0 +1,31 @@
+/* 【wishb.css】用户许愿 B 批（99wb-wishB.js） */
+.wb-i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* 聊天信息 › 生图设定 */
+#w5Pg .wb-ip .wb-ipl{font-size:13px;color:var(--wxsub);padding:14px 6px 8px;letter-spacing:.5px}
+#w5Pg .wb-ip .wb-ipl:first-child{padding-top:6px}
+.wb-seg{display:flex;background:var(--wxcell,#fff);border-radius:14px;padding:4px;gap:4px}
+.wb-seg span{flex:1;text-align:center;padding:10px 0;border-radius:10px;font-size:15px;color:var(--wxtx,#1d1d1d);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wb-seg span.on{background:var(--wxtx,#1d1d1d);color:var(--wxcell,#fff);font-weight:500}
+#w5Pg .wb-ipp{margin-top:12px;background:var(--wxcell,#fff);border-radius:14px;overflow:hidden}
+#w5Pg .wb-ippr{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 16px;font-size:15px;color:var(--wxtx,#1d1d1d);position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#w5Pg .wb-ippr+.wb-ippr:before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--wxline,rgba(0,0,0,.08))}
+#w5Pg .wb-ippr .k{flex:1}
+#w5Pg .wb-ippr .v{color:var(--wxsub);font-size:14px}
+#w5Pg .wb-ippr .wb-i,.wb-ippl .wb-i{width:16px;height:16px;opacity:.45;flex:none}
+.wb-ippl .mi{font-size:15px}.wb-ippl .mi .wb-ippn{flex:1;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 查手机：对话页回复栏与更多 */
+.pk-nav .wbpk-more{display:flex;align-items:center;justify-content:center;width:32px;height:32px;cursor:pointer;color:var(--ink)}
+.pk-nav .wbpk-more svg{width:22px;height:22px}
+.pk-ib.wbpk-ib{align-items:flex-end}
+.pk-ib.wbpk-ib textarea{flex:1;min-width:0;min-height:38px;max-height:120px;box-sizing:border-box;margin:0;border:none;outline:none;resize:none;border-radius:19px;background:var(--paper);color:var(--ink);
+  padding:9px 14px;font:15px/1.4 inherit;-webkit-appearance:none}
+.pk-ib.wbpk-ib textarea::placeholder{color:var(--sub)}
+.wbpk-send{flex:none;align-self:flex-end;height:38px;line-height:38px;padding:0 16px;border-radius:19px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pk-ct>div.wbpk-ct{cursor:pointer}
+.sq .wb-sqs{font-size:13px;font-weight:400;color:var(--sub)}
+
+/* 心声美化页：提示词 / 内容代码框（与 CSS、HTML 同样式，文字自动换行） */
+.css-ed textarea.wb-xta{min-height:220px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font:13px/1.75 -apple-system,'PingFang SC','Noto Sans SC',sans-serif}
+.css-ed textarea.wb-xta.sm,.css-ed textarea#wbXcT{min-height:190px}
